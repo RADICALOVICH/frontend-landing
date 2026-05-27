@@ -34,26 +34,5 @@ HTML+CSS: семантическая разметка, БЭМ, медиа-зап
 Бургер-меню открывается полностью на CSS — через скрытый чекбокс
 и псевдокласс `:checked`, JS не используется.
 
-## Что использовано из ТЗ
-
-- Семантические теги: `header`, `main`, `footer`, `nav`, `section`, `article`,
-  `aside`, `figure`, `figcaption`, `blockquote`, `time`, `address`.
-- Кнопки — только `<button>`.
-- У всех `<img>` прописан `alt` (пустой для декоративных + `aria-hidden`).
-- Псевдоэлементы и псевдоклассы: `:hover`, `:focus-visible`, `:checked`,
-  `::placeholder`, `::-webkit-scrollbar`.
-- A11y: `aria-label` для иконочных кнопок и зон, `aria-current="page"`
-  в крошках, видимый focus-outline, sr-only для скрытых лейблов.
-- БЭМ: `block`, `block__element`, `block--modifier`. Никаких ID и тег-селекторов
-  для стилей. Миксы (`button button--primary header__cta`) — везде, где элемент
-  одновременно блок и позиционируется в другом блоке.
-- Картинки в PNG, иконки в SVG.
-
 ## Запуск локально
-
-```bash
-python3 -m http.server 8000
-# открыть http://localhost:8000/index.html
-```
-
-Или просто открыть `index.html` в браузере двойным кликом.
+Открыть `index.html` в браузере двойным кликом.
