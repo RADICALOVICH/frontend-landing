@@ -1,0 +1,207 @@
+.header {
+  position: relative;
+  z-index: 20;
+  background-color: var(--color-bg-white);
+  border-bottom: 2px solid var(--color-border-light);
+}
+
+.header__container {
+  max-width: 1440px;
+  height: 76px;
+  margin: 0 auto;
+  padding: 0 120px;
+  display: flex;
+  align-items: center;
+  gap: 51px;
+}
+
+.header__logo {
+  display: block;
+  flex-shrink: 0;
+  width: 51px;
+  height: 36px;
+}
+
+.header__logo-image {
+  width: 100%;
+  height: 100%;
+}
+
+.header__toggle {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.header__burger {
+  display: none;
+}
+
+/* Desktop: nav element is transparent — its children become direct flex items */
+.header__nav {
+  display: contents;
+}
+
+.header__nav-list {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+}
+
+.header__nav-link {
+  color: var(--color-text-primary);
+  font-size: 14px;
+  font-weight: var(--font-weight-medium);
+  line-height: 1.14;
+  letter-spacing: 0.25px;
+  white-space: nowrap;
+  transition: color 0.2s ease;
+}
+
+.header__nav-link:hover {
+  color: var(--color-brand-teal);
+}
+
+.header__nav-link:focus-visible {
+  outline: 2px solid var(--color-brand-teal);
+  outline-offset: 4px;
+  border-radius: 2px;
+}
+
+.header__nav-link--dropdown {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+.header__nav-arrow {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+}
+
+.header__cta {
+  margin-left: auto;
+  flex-shrink: 0;
+}
+
+/* iPad Pro: 1024-1279 — full nav, padding 32, gap 16 */
+@media (max-width: 1279px) {
+  .header__container {
+    padding: 0 32px;
+    gap: 32px;
+  }
+
+  .header__nav-list {
+    gap: 16px;
+  }
+}
+
+/* Burger: 768-1023 — iPad mini, padding 20, height 76 */
+@media (max-width: 1023px) {
+  .header__container {
+    padding: 0 20px;
+    gap: 0;
+  }
+
+  .header__burger {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 4px;
+    width: 40px;
+    height: 40px;
+    margin-left: auto;
+    cursor: pointer;
+  }
+
+  .header__burger-line {
+    display: block;
+    width: 18px;
+    height: 2px;
+    background-color: var(--color-brand-teal);
+    border-radius: 1px;
+    transition: transform 0.3s ease, opacity 0.2s ease;
+  }
+
+  .header__toggle:focus-visible ~ .header__burger {
+    outline: 2px solid var(--color-brand-teal);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  /* Nav becomes a real dropdown drawer below the header */
+  .header__nav {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    padding: 16px 20px 24px;
+    background-color: var(--color-bg-white);
+    border-bottom: 2px solid var(--color-border-light);
+  }
+
+  .header__nav-list {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+  }
+
+  .header__cta {
+    margin: 16px 0 0;
+    align-self: flex-start;
+  }
+
+  .header__toggle:checked ~ .header__nav {
+    display: block;
+  }
+
+  .header__toggle:checked ~ .header__burger .header__burger-line:nth-child(1) {
+    transform: translateY(6px) rotate(45deg);
+  }
+
+  .header__toggle:checked ~ .header__burger .header__burger-line:nth-child(2) {
+    opacity: 0;
+  }
+
+  .header__toggle:checked ~ .header__burger .header__burger-line:nth-child(3) {
+    transform: translateY(-6px) rotate(-45deg);
+  }
+}
+
+/* iPhone Pro Max: 414-767 — height 72, logo 48×34, padding 24 */
+@media (max-width: 767px) {
+  .header__container {
+    height: 72px;
+    padding: 0 24px;
+  }
+
+  .header__logo {
+    width: 48px;
+    height: 34px;
+  }
+
+  .header__nav {
+    padding: 16px 24px 24px;
+  }
+}
+
+/* iPhone SE: 0-413 — height 56, padding 16 left / 8 right (Figma asymmetric) */
+@media (max-width: 413px) {
+  .header__container {
+    height: 56px;
+    padding: 0 8px 0 16px;
+  }
+
+  .header__nav {
+    padding: 16px;
+  }
+}

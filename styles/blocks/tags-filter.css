@@ -1,0 +1,26 @@
+.tags-filter {
+  padding-top: 32px;
+}
+
+.tags-filter__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+@media (max-width: 767px) {
+  .tags-filter__list {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .tags-filter__list::-webkit-scrollbar {
+    display: none;
+  }
+
+  .tags-filter__list > * {
+    flex-shrink: 0;
+  }
+}

@@ -1,0 +1,934 @@
+/* === ARTICLE LAYOUT === */
+.article-layout {
+  display: grid;
+  grid-template-columns: 690px 282px;
+  justify-content: space-between;
+  gap: 0;
+  padding: 24px 0 56px;
+  align-items: start;
+}
+
+.article {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  min-width: 0;
+}
+
+.article__title {
+  margin: 0;
+  font-size: 48px;
+  font-weight: var(--font-weight-bold);
+  line-height: 56px;
+  color: var(--color-text-primary);
+}
+
+.article__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--color-text-secondary);
+}
+
+.article__meta-dot {
+  color: var(--color-text-secondary);
+}
+
+.article__meta-dot--mobile {
+  display: none;
+}
+
+.article__meta-tag {
+  display: none;
+  color: var(--color-brand-blue);
+  font-weight: var(--font-weight-regular);
+  text-decoration: none;
+}
+
+.article__meta-tag:hover {
+  text-decoration: underline;
+}
+
+.article__hero {
+  margin: 0;
+  width: 100%;
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.article__hero-image {
+  width: 100%;
+  height: auto;
+  display: block;
+  aspect-ratio: 690 / 331;
+  object-fit: cover;
+}
+
+.article__section {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.article__h3 {
+  margin: 0;
+  font-size: 24px;
+  font-weight: var(--font-weight-bold);
+  line-height: 32px;
+  color: var(--color-text-primary);
+}
+
+.article__paragraph {
+  margin: 0;
+  font-size: 16px;
+  font-weight: var(--font-weight-medium);
+  line-height: 24px;
+  color: var(--color-text-primary);
+}
+
+/* === TOC — Содержание === */
+.toc {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.toc__title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: var(--font-weight-bold);
+  line-height: 24px;
+  color: var(--color-text-primary);
+}
+
+.toc__list,
+.toc__sublist {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.toc__item {
+  position: relative;
+  padding-left: 32px;
+  min-height: 24px;
+}
+
+.toc__item::before,
+.toc__subitem::before {
+  content: "";
+  position: absolute;
+  left: 8px;
+  top: 8px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--color-brand-teal);
+}
+
+.toc__sublist {
+  margin-top: 8px;
+  gap: 4px;
+}
+
+.toc__subitem {
+  position: relative;
+  padding-left: 32px;
+  min-height: 24px;
+}
+
+/* Глубокие под-пункты в макете — без маркера-точки и без подчёркивания,
+   только с нарастающим отступом */
+.toc__subitem--lvl-2 {
+  padding-left: 32px;
+}
+.toc__subitem--lvl-3 {
+  padding-left: 48px;
+}
+.toc__subitem--lvl-4 {
+  padding-left: 64px;
+}
+
+.toc__subitem--lvl-2::before,
+.toc__subitem--lvl-3::before,
+.toc__subitem--lvl-4::before {
+  display: none;
+}
+
+.toc__link {
+  font-size: 16px;
+  font-weight: var(--font-weight-medium);
+  line-height: 24px;
+  color: var(--color-text-primary);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+  transition: color 0.2s ease;
+}
+
+.toc__link:hover {
+  color: var(--color-brand-teal);
+}
+
+.toc__link:focus-visible {
+  outline: 2px solid var(--color-brand-teal);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* === Quote block === */
+/* Цитата: центрированный курсив поверх бледно-розового блоба (#FFEDEE) */
+.article__quote {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 0;
+  padding: 24px 0;
+}
+
+.article__quote-blob {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 240px;
+  height: 168px;
+  transform: translate(-50%, -50%);
+  z-index: 0;
+  pointer-events: none;
+}
+
+.article__quote-text {
+  position: relative;
+  z-index: 1;
+  max-width: 485px;
+  margin: 0;
+  font-style: italic;
+  font-size: 16px;
+  line-height: 24px;
+  color: var(--color-text-primary);
+  text-align: center;
+}
+
+.article__quote-text p {
+  margin: 0;
+}
+
+/* === Q&A list === */
+.article__qa {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.article__qa-title {
+  margin: 0;
+  font-size: 24px;
+  font-weight: var(--font-weight-bold);
+  line-height: 32px;
+  color: var(--color-text-primary);
+}
+
+.article__qa-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.article__qa-item {
+  display: grid;
+  grid-template-columns: 24px 1fr;
+  gap: 8px;
+  align-items: start;
+}
+
+.article__qa-icon {
+  width: 24px;
+  height: 24px;
+  margin-top: 0;
+  flex-shrink: 0;
+}
+
+.article__qa-item p {
+  margin: 0;
+  font-size: 16px;
+  font-weight: var(--font-weight-medium);
+  line-height: 24px;
+  color: var(--color-text-primary);
+}
+
+/* === Figure with caption === */
+.article__figure {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin: 0;
+}
+
+.article__figure-image {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 690 / 331;
+  border-radius: 16px;
+  object-fit: cover;
+}
+
+.article__figure-caption {
+  font-size: 14px;
+  line-height: 18px;
+  letter-spacing: 0.25px;
+  color: var(--color-text-muted);
+}
+
+/* === Inline figure — image left + text right === */
+.article__inline-figure {
+  display: grid;
+  grid-template-columns: 282px 1fr;
+  gap: 24px;
+  align-items: start;
+}
+
+.article__inline-figure-image {
+  width: 282px;
+  height: auto;
+  aspect-ratio: 282 / 174;
+  border-radius: 16px;
+  object-fit: cover;
+}
+
+/* Портретный вариант (фото-в-шляпе 282×380) */
+.article__inline-figure--portrait .article__inline-figure-image {
+  aspect-ratio: 282 / 380;
+}
+
+/* === Gallery (2 columns of figures) === */
+.article__gallery {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+.article__gallery-item {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.article__gallery-image {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 333 / 235;
+  border-radius: 16px;
+  object-fit: cover;
+}
+
+/* === Inline decorative divider (line + lightning) === */
+.article__divider {
+  width: 178px;
+  height: 35px;
+  align-self: center;
+}
+
+/* === Exercise (highlighted card) === */
+.article__exercise {
+  padding: 24px;
+  background-color: #fefaec; /* default — yellow */
+  border-radius: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.article__exercise--orange {
+  background-color: #fff3eb;
+}
+
+.article__exercise--teal {
+  background-color: rgba(3, 178, 165, 0.1);
+}
+
+.article__exercise-title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: var(--font-weight-bold);
+  line-height: 24px;
+  color: var(--color-text-primary);
+}
+
+.article__exercise-text {
+  margin: 0;
+  font-size: 16px;
+  font-weight: var(--font-weight-medium);
+  line-height: 24px;
+  color: var(--color-text-primary);
+}
+
+/* === Tag list at the bottom === */
+.article__tag-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.article__tag-list-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.article__tag-link {
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--color-brand-blue);
+  text-decoration: none;
+}
+
+.article__tag-link:hover {
+  text-decoration: underline;
+}
+
+.article__tag-list-dot {
+  color: var(--color-text-secondary);
+  font-size: 14px;
+  line-height: 20px;
+}
+
+/* === ASIDE === */
+.aside {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  align-self: start;
+  position: sticky;
+  top: 92px;
+}
+
+/* Booking widget */
+.widget--booking {
+  background-color: #e6f0fd;
+  border-radius: 16px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  align-items: center;
+  text-align: center;
+}
+
+.widget__media {
+  width: 100%;
+  aspect-ratio: 257 / 206;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.widget__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.widget__title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: var(--font-weight-bold);
+  line-height: 24px;
+  color: var(--color-text-primary);
+}
+
+.widget__text {
+  margin: 0;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--color-text-primary);
+}
+
+.widget__cta {
+  width: 100%;
+}
+
+/* Therapist widget */
+.widget--therapist {
+  position: relative;
+  background-color: var(--color-bg-white);
+  border: 1px solid var(--color-border-card);
+  border-radius: 16px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 16px;
+  box-shadow: 0 30px 25px var(--color-bg-pale-blue);
+}
+
+.widget__formats {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.widget__format {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0 6px;
+  background-color: rgba(243, 244, 248, 0.7);
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: var(--font-weight-medium);
+  line-height: 18px;
+  color: var(--color-text-primary);
+}
+
+.widget__avatar {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  overflow: hidden;
+  background: linear-gradient(135deg, #e6f0fd 0%, #c7ddf5 100%);
+  margin-bottom: 0;
+}
+
+.widget__avatar-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.widget__therapist-info {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.widget__therapist-name {
+  margin: 0;
+  font-size: 20px;
+  font-weight: var(--font-weight-bold);
+  line-height: 28px;
+  color: var(--color-text-primary);
+}
+
+.widget__therapist-role {
+  margin: 0;
+  font-size: 16px;
+  font-weight: var(--font-weight-semibold);
+  line-height: 24px;
+  color: var(--color-text-primary);
+}
+
+.widget__therapist-meta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 0;
+  font-size: 14px;
+  font-weight: var(--font-weight-medium);
+  line-height: 20px;
+  color: #a2a7b1;
+}
+
+.widget__dot {
+  display: inline-block;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background-color: #a2a7b1;
+}
+
+.widget__divider {
+  width: 100%;
+  height: 1px;
+  margin: 0;
+  border: none;
+  background-color: var(--color-border-card);
+}
+
+.widget__therapist-heading {
+  align-self: flex-start;
+  margin: 0;
+  font-size: 16px;
+  font-weight: var(--font-weight-bold);
+  line-height: 24px;
+  color: var(--color-text-primary);
+  text-align: left;
+}
+
+.widget__therapist-list {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  text-align: left;
+}
+
+.widget__therapist-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 4px;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--color-text-primary);
+}
+
+.widget__check {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+
+/* Care widget */
+.widget--care {
+  position: relative;
+  background-color: var(--color-brand-blue);
+  border-radius: 16px;
+  height: 292px;
+  overflow: hidden;
+}
+
+.widget__care-image {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  width: 100%;
+  height: 192px;
+  object-fit: cover;
+}
+
+.widget__care-title {
+  position: absolute;
+  top: 60px;
+  left: 24px;
+  right: 24px;
+  margin: 0;
+  font-size: 32px;
+  font-weight: var(--font-weight-bold);
+  line-height: 40px;
+  color: var(--color-bg-white);
+  text-align: center;
+}
+
+.widget__care-gifts {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 100%;
+  max-width: 282px;
+  height: auto;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+/* Sessions widget */
+.widget--sessions {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--color-bg-white);
+  border: 1px solid var(--color-border-card);
+  border-radius: 24px;
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  box-shadow: 0 30px 50px var(--color-bg-pale-blue);
+}
+
+.widget__sessions-gifts {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 85%;
+  height: auto;
+  pointer-events: none;
+}
+
+.widget__sessions-heading {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+  margin: 0;
+  color: var(--color-brand-blue);
+}
+
+.widget__sessions-count {
+  font-size: 24px;
+  font-weight: var(--font-weight-bold);
+  line-height: 32px;
+}
+
+.widget__sessions-heading span:last-child {
+  font-size: 18px;
+  font-weight: var(--font-weight-bold);
+  line-height: 26px;
+}
+
+.widget__sessions-text {
+  margin: 0;
+  font-size: 14px;
+  line-height: 20px;
+  color: #011632;
+}
+
+.widget__sessions-price {
+  margin: 0;
+  font-size: 24px;
+  font-weight: var(--font-weight-bold);
+  line-height: 32px;
+  color: var(--color-text-primary);
+}
+
+.widget__sessions-cta {
+  min-width: 108px;
+}
+
+/* === BOTTOM CTA — Откликается проблема? === */
+.article-cta {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 520px;
+  gap: 48px;
+  align-items: center;
+  padding: 56px 0 80px;
+  border-top: 1px solid var(--color-border-light);
+}
+
+.article-cta__text {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  max-width: 348px;
+}
+
+.article-cta__title {
+  margin: 0;
+  font-size: 48px;
+  font-weight: var(--font-weight-bold);
+  line-height: 56px;
+  color: var(--color-text-primary);
+}
+
+.article-cta__lead {
+  margin: 0;
+  font-size: 18px;
+  line-height: 26px;
+  color: var(--color-text-primary);
+}
+
+.article-cta__button {
+  align-self: flex-start;
+  margin-top: 8px;
+  padding: 20px 24px;
+  background-color: var(--color-brand-teal-active);
+  color: var(--color-bg-white);
+  border: none;
+  border-radius: 4px;
+  font-size: 16px;
+  font-weight: var(--font-weight-bold);
+  line-height: 24px;
+  cursor: pointer;
+}
+
+/* Иллюстрация на белом фоне (бледно-голубой блоб уже впечатан в PNG) */
+.article-cta__illustration {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.article-cta__illustration-image {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: auto;
+  max-width: 520px;
+}
+
+/* Лососевый блоб, выглядывающий из правого поля */
+.article-cta__salmon {
+  position: absolute;
+  right: -32px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 73px;
+  height: auto;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* Голубая волна-разделитель во всю ширину перед футером (вынесена на уровень body) */
+.article__footer-wave {
+  display: block;
+  width: 100%;
+  margin: 0 0 -56px;
+  height: auto;
+}
+
+/* === Adaptive === */
+@media (max-width: 1279px) {
+  .article-layout {
+    grid-template-columns: minmax(0, 1fr) 282px;
+    gap: 32px;
+  }
+
+  .article-cta {
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+  }
+}
+
+@media (max-width: 1023px) {
+  .article-layout {
+    grid-template-columns: 1fr;
+    gap: 48px;
+  }
+
+  .aside {
+    position: static;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+    align-items: stretch;
+  }
+
+  .article-cta {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    padding: 40px 0 64px;
+  }
+
+  /* salmon-блоб — десктопный декор в правом поле; на узких вылезает за вьюпорт */
+  .article-cta__salmon {
+    display: none;
+  }
+}
+
+@media (max-width: 767px) {
+  .aside {
+    grid-template-columns: 1fr;
+  }
+
+  .article__title {
+    font-size: 32px;
+    line-height: 40px;
+  }
+
+  .article__qa-title {
+    font-size: 20px;
+    line-height: 28px;
+  }
+
+  .article__inline-figure {
+    grid-template-columns: 1fr;
+  }
+
+  .article__inline-figure-image {
+    width: 100%;
+  }
+
+  .article__gallery {
+    grid-template-columns: 1fr;
+  }
+
+  .toc__subitem--lvl-2 {
+    padding-left: 24px;
+  }
+  .toc__subitem--lvl-2::before {
+    left: 8px;
+  }
+
+  .toc__subitem--lvl-3 {
+    padding-left: 32px;
+  }
+  .toc__subitem--lvl-3::before {
+    left: 16px;
+  }
+
+  .toc__subitem--lvl-4 {
+    padding-left: 40px;
+  }
+  .toc__subitem--lvl-4::before {
+    left: 24px;
+  }
+
+  .article-cta__title {
+    font-size: 32px;
+    line-height: 40px;
+  }
+}
+
+@media (max-width: 413px) {
+  .article__title {
+    font-size: 24px;
+    line-height: 32px;
+  }
+
+  .article__h3 {
+    font-size: 18px;
+    line-height: 26px;
+  }
+
+  .article__qa-title {
+    font-size: 18px;
+    line-height: 26px;
+  }
+
+  /* On small mobile, hide the standalone TOC nesting and Self tag chip on hero */
+  .article__meta-dot--mobile,
+  .article__meta-tag {
+    display: inline;
+  }
+
+  /* Collapse nested TOC items on mobile to flat list per Figma 320 */
+  .toc__sublist {
+    display: none;
+  }
+
+  .article__exercise {
+    padding: 16px;
+  }
+
+  .widget--booking,
+  .widget--therapist {
+    padding: 16px;
+  }
+
+  .widget--sessions {
+    padding: 20px;
+  }
+
+  .widget--care {
+    height: 240px;
+  }
+
+  .widget__care-title {
+    top: 40px;
+    font-size: 24px;
+    line-height: 32px;
+  }
+
+  .article-cta__title {
+    font-size: 24px;
+    line-height: 32px;
+  }
+}

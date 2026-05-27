@@ -1,0 +1,354 @@
+.footer {
+  margin-top: 56px;
+  background-color: var(--color-brand-blue);
+  color: var(--color-bg-white);
+}
+
+.footer__container {
+  max-width: var(--container-max-width);
+  margin: 0 auto;
+  padding: 40px var(--container-padding-desktop) 24px;
+}
+
+.footer__top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 48px;
+}
+
+.footer__nav {
+  display: flex;
+  gap: 93px;
+}
+
+.footer__nav-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.footer__nav-link {
+  font-family: var(--font-family-base);
+  font-size: 16px;
+  font-weight: var(--font-weight-bold);
+  line-height: 24px;
+  color: var(--color-bg-white);
+  white-space: nowrap;
+  transition: opacity 0.2s ease;
+}
+
+.footer__nav-link:hover {
+  opacity: 0.7;
+}
+
+.footer__nav-link:focus-visible {
+  outline: 2px solid var(--color-bg-white);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+.subscribe {
+  width: 486px;
+  flex-shrink: 0;
+}
+
+.subscribe__title {
+  margin: 0 0 8px;
+  font-size: 18px;
+  font-weight: var(--font-weight-bold);
+  line-height: 26px;
+  color: var(--color-bg-white);
+}
+
+.subscribe__form {
+  position: relative;
+  width: 384px;
+}
+
+.subscribe__field {
+  display: block;
+}
+
+.subscribe__input {
+  width: 100%;
+  height: 48px;
+  padding: 14px 64px 14px 16px;
+  border: 1px solid rgba(157, 157, 157, 0.2);
+  border-radius: 4px;
+  background-color: var(--color-bg-white);
+  font-family: var(--font-family-base);
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--color-text-primary);
+}
+
+.subscribe__input::placeholder {
+  color: #9d9d9d;
+}
+
+.subscribe__input:focus {
+  outline: 2px solid var(--color-brand-teal-active);
+  outline-offset: 2px;
+}
+
+.subscribe__submit {
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 48px;
+  padding: 0;
+  background-color: var(--color-brand-teal-active);
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+.subscribe__submit:hover {
+  opacity: 0.85;
+}
+
+.subscribe__submit:focus-visible {
+  outline: 2px solid var(--color-bg-white);
+  outline-offset: 2px;
+}
+
+.subscribe__submit-icon {
+  width: 24px;
+  height: 24px;
+}
+
+.subscribe__disclaimer {
+  margin: 8px 0 0;
+  font-size: 12px;
+  line-height: 18px;
+  letter-spacing: 0.25px;
+  color: var(--color-bg-white);
+  opacity: 0.7;
+}
+
+.footer__contacts {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  align-items: flex-start;
+  flex-shrink: 0;
+}
+
+.footer__cert {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.footer__cert-logo {
+  height: 44px;
+  width: 88px;
+}
+
+.footer__cert-text {
+  height: 19px;
+  width: 112px;
+}
+
+.footer__socials {
+  display: flex;
+  gap: 16px;
+}
+
+.footer__social {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  background-color: var(--color-bg-pale-blue);
+  border-radius: 50%;
+  transition: opacity 0.2s ease;
+}
+
+.footer__social:hover {
+  opacity: 0.85;
+}
+
+.footer__social:focus-visible {
+  outline: 2px solid var(--color-bg-white);
+  outline-offset: 2px;
+}
+
+.footer__social img {
+  width: 20px;
+  height: 20px;
+}
+
+.footer__social--bare {
+  background-color: transparent;
+}
+
+.footer__social--bare img {
+  width: 32px;
+  height: 32px;
+}
+
+.footer__divider {
+  height: 1px;
+  margin: 40px 0 0;
+  background-color: rgba(157, 157, 157, 0.3);
+  border: none;
+}
+
+.footer__bottom {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 48px;
+  padding-top: 24px;
+}
+
+.footer__copy,
+.footer__legal {
+  margin: 0;
+  font-family: var(--font-family-base);
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--color-bg-white);
+  opacity: 0.7;
+  transition: opacity 0.2s ease;
+}
+
+.footer__legal:hover,
+.footer__legal:focus-visible {
+  opacity: 1;
+}
+
+.footer__legal:focus-visible {
+  outline: 2px solid var(--color-bg-white);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* iPad Pro 1024-1279 — same 1-row layout as 1440 but tighter padding/gaps */
+@media (max-width: 1279px) {
+  .footer__container {
+    padding-left: var(--container-padding-tablet-pro);
+    padding-right: var(--container-padding-tablet-pro);
+  }
+
+  .footer__top {
+    gap: 32px;
+  }
+
+  .footer__nav {
+    gap: 48px;
+  }
+
+  .subscribe {
+    width: auto;
+    flex: 0 1 384px;
+    min-width: 0;
+  }
+
+  .subscribe__form {
+    width: 100%;
+    max-width: 320px;
+  }
+}
+
+/* iPad mini 768-1023 — nav|nav|subscribe in row 1; cert+socials wrap to row 2 */
+@media (max-width: 1023px) {
+  .footer__container {
+    padding-left: var(--container-padding-tablet);
+    padding-right: var(--container-padding-tablet);
+  }
+
+  .footer__top {
+    flex-wrap: wrap;
+    gap: 32px;
+  }
+
+  .footer__nav {
+    gap: 64px;
+  }
+
+  .subscribe {
+    flex: 1 1 320px;
+    max-width: 480px;
+  }
+
+  .subscribe__form {
+    max-width: 384px;
+  }
+
+  .footer__contacts {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+  }
+}
+
+/* iPhone 11 Pro Max 414-767 — stack everything; HTML order keeps subscribe BEFORE contacts */
+@media (max-width: 767px) {
+  .footer__container {
+    padding-left: var(--container-padding-mobile-large);
+    padding-right: var(--container-padding-mobile-large);
+  }
+
+  .footer__nav {
+    gap: 32px;
+    width: 100%;
+  }
+
+  .footer__nav-list {
+    flex: 1;
+    gap: 12px;
+  }
+
+  .subscribe {
+    width: 100%;
+    flex: none;
+    max-width: none;
+  }
+
+  .subscribe__form {
+    width: 100%;
+    max-width: none;
+  }
+
+  .footer__contacts {
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    gap: 16px;
+    width: 100%;
+  }
+
+  .footer__bottom {
+    gap: 16px;
+    flex-direction: column;
+  }
+}
+
+/* iPhone SE ≤413 */
+@media (max-width: 413px) {
+  .footer__container {
+    padding-left: var(--container-padding-mobile);
+    padding-right: var(--container-padding-mobile);
+  }
+}

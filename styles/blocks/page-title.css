@@ -1,0 +1,23 @@
+.page-title {
+  margin: 0;
+  padding-top: 30px;
+  font-size: 48px;
+  font-weight: var(--font-weight-bold);
+  line-height: 56px;
+  letter-spacing: -0.5px;
+  color: var(--color-text-primary);
+}
+
+@media (max-width: 767px) {
+  .page-title {
+    font-size: 32px;
+    line-height: 40px;
+  }
+}
+
+@media (max-width: 413px) {
+  .page-title {
+    font-size: 24px;
+    line-height: 32px;
+  }
+}

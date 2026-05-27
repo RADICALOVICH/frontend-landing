@@ -1,0 +1,114 @@
+.articles {
+  padding-top: 24px;
+}
+
+/* Голубой фон-полоса под big cards + row 1 medium (как в Figma 1440/1024).
+   Полная ширина viewport за счёт отрицательных margin до края main padding. */
+.articles__band {
+  background: url("../../assets/icons/band.svg") no-repeat top center;
+  background-size: 100% auto;
+  padding: 24px var(--container-padding-desktop) 24px;
+  margin: 0 calc(-1 * var(--container-padding-desktop));
+}
+
+.articles__list {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 24px;
+}
+
+.articles__list--secondary {
+  padding-top: 24px;
+}
+
+.articles__item {
+  display: block;
+}
+
+.articles__item--big {
+  grid-column: span 3;
+}
+
+.articles__item--medium {
+  grid-column: span 2;
+}
+
+/* Картинки карточек в макете все высотой 260: большая 588×260, средняя 384×260 */
+.articles__item--medium .card__media {
+  aspect-ratio: 384 / 260;
+}
+
+.articles__more {
+  display: flex;
+  justify-content: center;
+  padding: 56px 0;
+}
+
+@media (max-width: 1279px) {
+  .articles__band {
+    padding-left: var(--container-padding-tablet-pro);
+    padding-right: var(--container-padding-tablet-pro);
+    margin: 0 calc(-1 * var(--container-padding-tablet-pro));
+  }
+}
+
+/* На 1024-1279 структура та же что и на 1440 — band + secondary,
+   просто tighter паддинг и более узкие карточки */
+
+/* iPad mini 768-1023 — все 8 карточек должны слиться в единую 2-колоночную сетку
+   (макет не показывает band). Используем display:contents на wrappers. */
+@media (max-width: 1023px) {
+  .articles {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    padding-top: 24px;
+  }
+
+  .articles__band,
+  .articles__list,
+  .articles__list--secondary {
+    display: contents;
+  }
+
+  .articles__band {
+    background: transparent;
+    padding: 0;
+    margin: 0;
+  }
+
+  .articles__list--secondary {
+    padding-top: 0;
+  }
+
+  .articles__item--big {
+    grid-column: span 2;
+  }
+
+  .articles__item--medium {
+    grid-column: span 1;
+  }
+
+  .articles__more {
+    grid-column: span 2;
+    padding: 40px 0;
+  }
+}
+
+/* iPhone 11 Pro Max 414-767 — 1-колоночная сетка */
+@media (max-width: 767px) {
+  .articles {
+    grid-template-columns: 1fr;
+  }
+
+  .articles__item--big,
+  .articles__item--medium {
+    grid-column: span 1;
+  }
+
+  .articles__more {
+    grid-column: span 1;
+  }
+}
+
+/* iPhone SE — паддинг уже в .main */

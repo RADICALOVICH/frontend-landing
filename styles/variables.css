@@ -1,0 +1,36 @@
+:root {
+  /* Цвета — из дизайн-токенов Figma */
+  --color-brand-teal: #03b2a5;
+  --color-brand-teal-solid: #35b3a9;
+  --color-brand-teal-active: #16c8bb;
+  --color-brand-blue: #2963a3;
+  --color-brand-teal-bg: #e3f5f5;
+  --color-tag-active-bg: #f9fdfd;
+  --color-bg-pale-blue: #eff5fb;
+
+  --color-text-primary: #333333;
+  --color-text-secondary: #494949;
+  --color-text-muted: #868686;
+  --color-text-faded: rgba(51, 51, 51, 0.7);
+
+  --color-bg-white: #ffffff;
+  --color-border-light: #eff2f2;
+  --color-border-card: #dedede;
+  --color-border-tag: #c1c5cd;
+
+  /* Шрифты */
+  --font-family-base: "Montserrat", "Helvetica Neue", Arial, sans-serif;
+
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  /* Контейнер */
+  --container-max-width: 1440px;
+  --container-padding-desktop: 120px;
+  --container-padding-tablet-pro: 32px;
+  --container-padding-tablet: 20px;
+  --container-padding-mobile-large: 24px;
+  --container-padding-mobile: 16px;
+}
